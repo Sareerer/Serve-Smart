@@ -1,4 +1,4 @@
-# AI-Based Food Waste and Meal Demand Prediction for Campus Dining (CS351, SE-16)
+# AI-Based Food Waste and Meal Demand Prediction for Campus Dining
 
 Group: Muhammad Hadi (2024382), Naik Alam (2024515)
 
