@@ -1,0 +1,22 @@
+weekday,meal_slot,menu_item,menu_category,has_chicken,has_rice,is_favourite
+0,Breakfast,"Cheese omelette, paratha, tea",egg_breakfast,0,0,1
+0,Lunch,"Chicken haleem, brown onion, roti",stew,1,0,1
+0,Dinner,"Sindhi chicken biryani, raita",rice_special,1,1,1
+1,Breakfast,"Chicken sausage, mayonnaise, bread, jam, tea",bread_breakfast,1,0,1
+1,Lunch,"Red lobia, achar, roti, salad",lentil_bean,0,0,0
+1,Dinner,"Chicken steam roast, brown rice, chutney, qehwa",chicken_rice,1,1,0
+2,Breakfast,"Aloo paratha, dahi, tea",paratha_breakfast,0,0,0
+2,Lunch,"Daal masoor sabut, brown rice, cucumber salad",lentil_rice,0,1,0
+2,Dinner,"Chicken ginger, roti, custard jelly",chicken_curry,1,0,1
+3,Breakfast,"Halwa puri, white chana, tea",sweet_breakfast,0,0,0
+3,Lunch,"Chicken kofta, roti, fruit",chicken_curry,1,0,1
+3,Dinner,"Chicken tikka, brown rice, chutney",chicken_rice,1,1,0
+4,Breakfast,"Egg sandwich, tea",sandwich_breakfast,0,0,0
+4,Lunch,"Sada pulao, shami kabab, raita",rice_special,1,1,0
+4,Dinner,"Makhni handi (chicken), roti, qehwa",chicken_curry,1,0,1
+5,Breakfast,"Paratha, chicken keema, tea",paratha_breakfast,1,0,1
+5,Lunch,"Kadhi pakora, roti",veg_curry,0,0,0
+5,Dinner,"Chicken kabuli pulao, raita, kheer mix",rice_special,1,1,1
+6,Breakfast,"Fried egg, omelette, bread, jam, tea",egg_breakfast,0,0,1
+6,Lunch,"Daal chana, aloo kofta, roti, chutney",lentil_veg,0,0,0
+6,Dinner,"Chicken fried savor rice, chutney",rice_special,1,1,1
