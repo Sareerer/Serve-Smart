@@ -3,8 +3,9 @@
 Group: Muhammad Hadi (2024382), Naik Alam (2024515)
 
 ## Setup
-```
-pip install pandas numpy          # data, features and waste module need only these
+```powershell
+cd food-demand
+pip install -r requirements.txt
 ```
 
 ## Pipeline (run from the `food-demand/` folder)
@@ -12,8 +13,9 @@ pip install pandas numpy          # data, features and waste module need only th
 |---|---|---|
 | 1. Simulate data | `python src/generate_data.py` | `data/raw/simulated_dining.csv`, `calendar.csv`, `menu.csv` |
 | 2. Build features | `python src/features.py` | `data/processed/features.csv`, `future_features.csv` |
-| 3. Train / evaluate model (Naik) | `python src/train.py` (to be added) | `data/processed/predictions.csv` |
-| 4. Estimate waste | `python src/waste.py --pred data/processed/predictions.csv` (or `--demo`) | printed summary + `data/processed/waste_per_meal.csv` |
+| 3. Train & evaluate models (Naik) | `python src/train.py` | `data/processed/predictions.csv`, `future_predictions.csv`, `model_metrics.csv`, `feature_importance.csv`, `models/best_model.joblib` |
+| 4. Estimate waste | `python src/waste.py --pred data/processed/predictions.csv` | printed summary + `data/processed/waste_per_meal.csv` |
+| 5. Launch dashboard (Naik) | `python -m streamlit run app.py` | interactive Streamlit dashboard at `http://localhost:8501` |
 
 ## Data and features (Hadi)
 - **Data:** 2,748 meals (916 open days x breakfast/lunch/dinner), Sep 2023 to 7 Dec 2026, simulated from the real mess menu and university calendars. All assumptions are in `data/ASSUMPTIONS.md`.

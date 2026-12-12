@@ -1,0 +1,13 @@
+Model,Split,MAE,RMSE,MAPE
+Baseline: Naive (Last Week),val,33.23,73.32,34.39
+Baseline: Naive (Last Week),test,46.75,89.09,14.6
+Baseline: Moving Avg (4w),val,60.46,97.5,59.31
+Baseline: Moving Avg (4w),test,87.85,123.29,30.5
+Ridge Regression,val,28.79,37.49,30.96
+Ridge Regression,test,30.4,39.14,10.99
+Random Forest,val,12.49,19.85,7.28
+Random Forest,test,21.58,28.91,6.55
+XGBoost,val,11.73,17.99,6.36
+XGBoost,test,20.84,28.04,6.4
+SARIMA,val,155.23,198.01,206.41
+SARIMA,test,199.57,227.83,57.15
