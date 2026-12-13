@@ -12,8 +12,8 @@ Design rule (no leakage): every lag/rolling feature only uses demand from at lea
 7 days before the row's date. So the features of the next 7 days can be computed
 today, which matches how a mess manager would plan a week ahead.
 
-Usage:  python src/features.py                 (default paths)
-        python src/features.py --horizon 14    (future rows: 14 calendar days)
+Usage:  py src/features.py                 (default paths)
+        py src/features.py --horizon 7     (future rows: next 7 calendar days, the max with exact lags)
 In code: from features import build_features, FEATURE_COLS, TARGET
 """
 import argparse
@@ -72,7 +72,7 @@ def calendar_features(cal):
     """Per-day features computed from the calendar alone (known in advance)."""
     c = cal.sort_values("date").reset_index(drop=True).copy()
     d = c["date"]
-    c["dow"] = d.dt.dayofweek
+    c["dow"] = d.dt.day_of_week
     c["is_weekend"] = (c.dow >= 5).astype(int)
     c["is_friday"] = (c.dow == 4).astype(int)
     c["dow_sin"] = np.sin(2 * np.pi * c.dow / 7)
@@ -137,7 +137,7 @@ def history_features(df):
         out.loc[m, "slot_mean_prev_week"] = w1.reindex(dates).values
         out.loc[m, "slot_mean_prev_4weeks"] = w4.reindex(dates).values
 
-    # sensible fill: if no recent history, fall back to the older signal
+    # if there is no recent history, fall back to the 4-week slot mean
     out["slot_mean_prev_week"] = out["slot_mean_prev_week"].fillna(out["slot_mean_prev_4weeks"])
     out["lag_same_meal_term"] = out["lag_same_meal_term"].fillna(out["slot_mean_prev_4weeks"])
     out["days_since_same_meal"] = out["days_since_same_meal"].fillna(365).clip(upper=365)
@@ -165,7 +165,7 @@ def build_features(raw_dir=ROOT / "data" / "raw", horizon_days=7):
     fut_days = calf[(calf.date > last_date) & (calf.status == "open")
                     & (calf.date <= last_date + pd.Timedelta(days=horizon_days))]
     fut = fut_days[["date"]].merge(pd.DataFrame({"meal_slot": SLOTS}), how="cross")
-    fut["weekday"] = fut.date.dt.dayofweek
+    fut["weekday"] = fut.date.dt.day_of_week
     fut = fut.merge(menu, on=["weekday", "meal_slot"], how="left").drop(columns="weekday")
     fut[TARGET] = np.nan
 

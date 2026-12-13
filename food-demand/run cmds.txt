@@ -1,0 +1,5 @@
+cd Serve-Smart\food-demand
+py -m pip install -r requirements.txt
+py src/train.py
+py src/waste.py --pred data/processed/predictions.csv
+py -m streamlit run app.py

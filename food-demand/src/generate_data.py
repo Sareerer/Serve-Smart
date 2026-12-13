@@ -8,7 +8,7 @@ One row per (open day x meal slot). Demand is built from:
   x log-normal noise.
 Everything is SIMULATED; the assumptions are listed in ASSUMPTIONS.md.
 
-Usage:  python src/generate_data.py            (writes data/raw/*.csv)
+Usage:  py src/generate_data.py            (writes data/raw/*.csv)
 """
 import argparse
 from datetime import date, timedelta
@@ -156,7 +156,7 @@ def build_calendar(rng):
     cal["is_event"] = 0
     for name, *_ in TERMS:
         cand = cal[(cal.term == name) & (cal.status == "open") & (cal.phase == "classes")
-                   & (pd.to_datetime(cal.date).dt.dayofweek < 5) & (cal.holiday == "")
+                   & (pd.to_datetime(cal.date).dt.day_of_week < 5) & (cal.holiday == "")
                    & (cal.date <= DATA_END)].index
         k = {"Summer2026": 1}.get(name, 5)
         if len(cand):

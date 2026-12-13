@@ -1,30 +1,83 @@
-# AI-Based Food Waste and Meal Demand Prediction for Campus Dining
+# Meal demand and food waste prediction for the campus mess
 
-Group: Muhammad Hadi (2024382), Naik Alam (2024515)
+CS351 project SE-16. Group: Muhammad Hadi (2024382), Naik Alam (2024515)
+
+The mess currently decides how much to cook from last week's numbers plus a margin, which
+leaves a lot of leftover food. We forecast how many students will come to each meal and
+cook forecast + a small buffer instead, then compare the waste.
 
 ## Setup
 ```powershell
 cd food-demand
-pip install -r requirements.txt
+py -m pip install -r requirements.txt
 ```
+(`python3` instead of `py` on Mac/Linux.)
 
-## Pipeline (run from the `food-demand/` folder)
+## Pipeline
+Run from the `food-demand/` folder.
+
 | Step | Command | Output |
 |---|---|---|
-| 1. Simulate data | `python src/generate_data.py` | `data/raw/simulated_dining.csv`, `calendar.csv`, `menu.csv` |
-| 2. Build features | `python src/features.py` | `data/processed/features.csv`, `future_features.csv` |
-| 3. Train & evaluate models (Naik) | `python src/train.py` | `data/processed/predictions.csv`, `future_predictions.csv`, `model_metrics.csv`, `feature_importance.csv`, `models/best_model.joblib` |
-| 4. Estimate waste | `python src/waste.py --pred data/processed/predictions.csv` | printed summary + `data/processed/waste_per_meal.csv` |
-| 5. Launch dashboard (Naik) | `python -m streamlit run app.py` | interactive Streamlit dashboard at `http://localhost:8501` |
+| 1. Simulate data | `py src/generate_data.py` | `data/raw/simulated_dining.csv`, `calendar.csv`, `menu.csv` |
+| 2. Build features | `py src/features.py` | `data/processed/features.csv`, `future_features.csv` |
+| 3. Train models | `py src/train.py` | `data/processed/predictions.csv`, `future_predictions.csv`, `model_metrics.csv`, `feature_importance.csv`, `models/best_model.joblib` |
+| 4. Waste estimate | `py src/waste.py --pred data/processed/predictions.csv` | printed summary, `data/processed/waste_per_meal.csv` |
+| 5. Dashboard | `py -m streamlit run app.py` | http://localhost:8501 |
 
-## Data and features (Hadi)
-- **Data:** 2,748 meals (916 open days x breakfast/lunch/dinner), Sep 2023 to 7 Dec 2026, simulated from the real mess menu and university calendars. All assumptions are in `data/ASSUMPTIONS.md`.
-- **Target:** `meals_demanded` (how many students wanted the meal).
-- **51 features** (`FEATURE_COLS` in `src/features.py`):
-  - *Calendar:* day of week (plus sin/cos), weekend, Friday, month (plus sin/cos), week of term, days into term and to term end, exam week (midterm/final), exam-prep weekend, days to next exam, holiday, make-up class day, orientation, summer term, term size, days since the mess re-opened, first day back, campus event, rain.
-  - *Meal and menu:* slot (one-hot), favourite meal, chicken, rice, favourite-on-weekend, menu category (one-hot).
-  - *History (at least 7 days old, so no leakage and next week can be forecast today):* same meal last week, days since it was last served, mean of its last 4 servings, same meal last week only within the same term, slot mean over the previous week and previous 4 weeks.
-- **Split by time (no shuffling):** train = Fall 2023 to Fall 2025 (2,016 rows), validation = Spring + Summer 2026 (450), test = Fall 2026 (282).
+Steps 1 and 2 are already done (outputs are committed). The seed is fixed, so running
+them again gives the same files.
 
-## Waste module (Hadi)
-`src/waste.py` turns a demand forecast into a cooking plan (forecast + 8% buffer, rounded up to batches of 10) and compares it with the staff's current practice on the same meals: leftover plates, waste in kg and PKR, shortages, and a buffer trade-off table. With the naive "same meal last week" forecast, the test term shows about 23% less waste but more shortages than staff practice, so the real model needs to beat that baseline.
+## Data
+- 2,748 meals (916 open days x breakfast/lunch/dinner), Sep 2023 to 7 Dec 2026.
+- Simulated from the real weekly mess menu and the university calendars. Assumptions are
+  listed in `data/ASSUMPTIONS.md`.
+- Target: `meals_demanded`, the number of students who wanted the meal.
+
+## Features
+51 features (`FEATURE_COLS` in `src/features.py`):
+- Calendar: day of week (plus sin/cos), weekend, Friday, month (plus sin/cos), week of
+  term, days into term and to term end, exam week (midterm/final), exam-prep weekend,
+  days to next exam, holiday, make-up class day, orientation, summer term, term size,
+  days since the mess re-opened, first day back, campus event, rain.
+- Meal and menu: slot, favourite meal, chicken, rice, favourite on a weekend, menu category.
+- History: same meal last week, days since it was last served, mean of its last 4
+  servings, same meal last week within the same term, slot mean over the previous week
+  and previous 4 weeks. All of these use demand that is at least 7 days old, so there
+  is no leakage and next week can be forecast today.
+
+Split by time, no shuffling: train = Fall 2023 to Fall 2025 (2,016 rows), validation =
+Spring + Summer 2026 (450), test = Fall 2026 (282).
+
+## Models
+`src/train.py` compares two baselines (same meal last week, 4-week moving average),
+Ridge, Random Forest, XGBoost and a SARIMAX per meal slot. Hyperparameters are picked on
+validation and the best model on validation RMSE is saved. Test results on our machine:
+
+| Model | MAE | RMSE | MAPE % |
+|---|---|---|---|
+| Naive (last week) | 46.8 | 89.1 | 14.6 |
+| Moving avg (4 weeks) | 87.9 | 123.3 | 30.5 |
+| Ridge | 30.4 | 39.1 | 11.0 |
+| Random Forest | 21.6 | 28.9 | 6.6 |
+| **XGBoost** | **20.7** | **27.5** | **6.3** |
+| SARIMAX | 26.3 | 33.2 | 9.7 |
+
+Numbers can move slightly with different library versions.
+
+## Waste module
+`src/waste.py` turns a forecast into a cooking plan (forecast + 8% buffer, rounded up to
+batches of 10 plates) and compares it with what the staff cooked on the same meals:
+leftover plates, waste in kg and PKR, and shortages. On the Fall 2026 test term with
+XGBoost, waste goes from about 4,400 kg to 2,450 kg (44% less) and the shortage rate
+also drops, from 1.6% to 0.6%. `py src/waste.py --demo` runs the same comparison with
+the naive forecast, which is useful for checking the module without training.
+
+## Dashboard
+`app.py` has four tabs: next week's forecast and cooking plan, waste on the test term
+(with a buffer slider), model comparison with feature importance, and a what-if tab
+where you switch on exam week, holiday, event or rain for a meal next week.
+
+## Limitations
+The data is simulated from our own assumptions, so the accuracy shows that the pipeline
+works, not how well it would do on real mess records. Waste per plate (kg and PKR) is
+also assumed.

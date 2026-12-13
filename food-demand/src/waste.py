@@ -15,9 +15,9 @@ Input:  a CSV with at least  date, meal_slot, meals_demanded, staff_prepared, pr
 Output: per-meal table (data/processed/waste_per_meal.csv) and printed summary.
 
 Usage:
-  python src/waste.py --pred data/processed/predictions.csv   # Naik's model output
-  python src/waste.py --demo        # no model yet: uses a naive forecast (last week's same meal)
-  python src/waste.py --demo --buffer 0.05
+  py src/waste.py --pred data/processed/predictions.csv   # output of train.py
+  py src/waste.py --demo        # naive forecast (last week's same meal) instead of the model
+  py src/waste.py --demo --buffer 0.05
 In code:  from waste import plan_from_forecast, evaluate_plan, compare, buffer_sweep
 """
 import argparse
@@ -113,8 +113,8 @@ def by_slot(per_meal):
 
 
 def naive_forecast(feats):
-    """Placeholder model so this module runs before the real model exists:
-    'same meal as last week' (falls back to the recent slot average)."""
+    """'Same meal as last week' (falls back to the recent slot average).
+    Used by --demo so the module can be checked without train.py."""
     return feats["lag_same_meal_term"].fillna(feats["slot_mean_prev_week"])
 
 
@@ -135,7 +135,7 @@ def main():
     if a.demo:
         df = feats.copy()
         df["predicted_demand"] = naive_forecast(df)
-        print("DEMO: naive forecast = last week's same meal (replace with the real model)\n")
+        print("DEMO: naive forecast = last week's same meal\n")
     else:
         pred = pd.read_csv(a.pred, parse_dates=["date"])
         need = ["meals_demanded", "staff_prepared", "menu_item", "split"]

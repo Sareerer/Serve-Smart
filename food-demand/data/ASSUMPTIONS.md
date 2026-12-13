@@ -1,6 +1,6 @@
 # Simulated dataset: assumptions (cite in the report)
 - Source: `src/generate_data.py` (seed 351). 2,748 rows = 916 open days x 3 meal slots, 2 Sep 2023 to 7 Dec 2026 (10 terms).
-- Menu: weekly rotation read from the mess menu sheet (`data/raw/menu.csv`). Favourite meals come from the student's own knowledge of the mess.
+- Menu: weekly rotation read from the mess menu sheet (`data/raw/menu.csv`). Favourite meals are from our own experience of the mess.
 - Calendar: university calendars 2023-24, 2025-26, 2026-27. 2024-25 is DERIVED from those patterns (not official). Ramadan excluded: 12 Mar-9 Apr 2024, 2 Mar-30 Mar 2025, 19 Feb-21 Mar 2026 (Pakistan news dates). Mess closed only during breaks; holidays like Kashmir Day and Labour Day are normal days.
 - Summer term: 80% fewer students. Normal weekends: about half the students stay; the two weekends before each exam week: about 93% stay.
 - ASSUMED (not measured): 600 residents (4 halls x 150; term size varies 0.90-1.04 of that), base attendance (breakfast 35%, lunch 55%, dinner 70%), +25% for favourite meals, 6% random noise, synthetic events and rain, staff prep = last week's same meal x 1.05-1.15 in batches of 10.
