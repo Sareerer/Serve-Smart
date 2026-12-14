@@ -27,6 +27,25 @@ Run from the `food-demand/` folder.
 Steps 1 and 2 are already done (outputs are committed). The seed is fixed, so running
 them again gives the same files.
 
+## Demo path (for the live demo)
+No internet, login or API key is needed. The trained model and all outputs are in the repo,
+so the dashboard works straight after `pip install`.
+
+1. `py -m streamlit run app.py` and open http://localhost:8501.
+2. **Input:** next week's calendar and menu (`data/processed/future_features.csv`, 21 meals,
+   8 to 14 Dec 2026).
+3. **AI step:** the saved XGBoost model (`models/best_model.joblib`) forecasts each meal.
+4. **Output:** plates to cook = forecast x 1.08, rounded up to batches of 10.
+
+Expected outputs to check against:
+
+| Where | Input | Expected output |
+|---|---|---|
+| Next week tab | Tue 8 Dec, dinner | forecast 423 students, cook 460 plates |
+| Waste tab, buffer 8% | Fall 2026 test term | staff 4,402 kg wasted vs ours 2,448 kg (-44%); shortage 1.6% vs 0.6% |
+| What-if tab | Thu 10 Dec lunch + campus event | forecast goes from 414 to 451 |
+| Terminal | `py src/waste.py --demo` | same comparison using the naive forecast, no training needed |
+
 ## Data
 - 2,748 meals (916 open days x breakfast/lunch/dinner), Sep 2023 to 7 Dec 2026.
 - Simulated from the real weekly mess menu and the university calendars. Assumptions are

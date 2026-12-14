@@ -23,6 +23,7 @@ NEEDED = ["features.csv", "future_features.csv", "predictions.csv",
 
 st.set_page_config(page_title="Serve Smart - mess demand dashboard", layout="wide")
 st.title("Serve Smart: meal demand and food waste")
+st.caption("CS351 project, campus mess. All data is simulated (see data/ASSUMPTIONS.md).")
 
 missing = [f for f in NEEDED if not os.path.exists(os.path.join(DATA_DIR, f))]
 if missing or not os.path.exists(MODEL_PATH):

@@ -1,22 +1,22 @@
 date,meal_slot,menu_item,predicted_demand
 2026-12-08,Breakfast,"Chicken sausage, mayonnaise, bread, jam, tea",284
-2026-12-08,Lunch,"Red lobia, achar, roti, salad",339
-2026-12-08,Dinner,"Chicken steam roast, brown rice, chutney, qehwa",426
-2026-12-09,Breakfast,"Aloo paratha, dahi, tea",214
-2026-12-09,Lunch,"Daal masoor sabut, brown rice, cucumber salad",347
-2026-12-09,Dinner,"Chicken ginger, roti, custard jelly",504
+2026-12-08,Lunch,"Red lobia, achar, roti, salad",349
+2026-12-08,Dinner,"Chicken steam roast, brown rice, chutney, qehwa",423
+2026-12-09,Breakfast,"Aloo paratha, dahi, tea",212
+2026-12-09,Lunch,"Daal masoor sabut, brown rice, cucumber salad",346
+2026-12-09,Dinner,"Chicken ginger, roti, custard jelly",503
 2026-12-10,Breakfast,"Halwa puri, white chana, tea",209
-2026-12-10,Lunch,"Chicken kofta, roti, fruit",419
-2026-12-10,Dinner,"Chicken tikka, brown rice, chutney",425
+2026-12-10,Lunch,"Chicken kofta, roti, fruit",414
+2026-12-10,Dinner,"Chicken tikka, brown rice, chutney",416
 2026-12-11,Breakfast,"Egg sandwich, tea",206
-2026-12-11,Lunch,"Sada pulao, shami kabab, raita",333
-2026-12-11,Dinner,"Makhni handi (chicken), roti, qehwa",448
-2026-12-12,Breakfast,"Paratha, chicken keema, tea",133
+2026-12-11,Lunch,"Sada pulao, shami kabab, raita",330
+2026-12-11,Dinner,"Makhni handi (chicken), roti, qehwa",429
+2026-12-12,Breakfast,"Paratha, chicken keema, tea",135
 2026-12-12,Lunch,"Kadhi pakora, roti",168
-2026-12-12,Dinner,"Chicken kabuli pulao, raita, kheer mix",312
+2026-12-12,Dinner,"Chicken kabuli pulao, raita, kheer mix",319
 2026-12-13,Breakfast,"Fried egg, omelette, bread, jam, tea",134
-2026-12-13,Lunch,"Daal chana, aloo kofta, roti, chutney",169
-2026-12-13,Dinner,"Chicken fried savor rice, chutney",367
-2026-12-14,Breakfast,"Cheese omelette, paratha, tea",256
-2026-12-14,Lunch,"Chicken haleem, brown onion, roti",427
+2026-12-13,Lunch,"Daal chana, aloo kofta, roti, chutney",170
+2026-12-13,Dinner,"Chicken fried savor rice, chutney",365
+2026-12-14,Breakfast,"Cheese omelette, paratha, tea",259
+2026-12-14,Lunch,"Chicken haleem, brown onion, roti",417
 2026-12-14,Dinner,"Sindhi chicken biryani, raita",528
