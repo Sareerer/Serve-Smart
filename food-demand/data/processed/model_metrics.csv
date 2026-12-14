@@ -7,7 +7,7 @@ Ridge Regression,val,28.79,37.49,30.96
 Ridge Regression,test,30.4,39.14,10.99
 Random Forest,val,12.49,19.85,7.28
 Random Forest,test,21.58,28.91,6.55
-XGBoost,val,12.3,19.14,6.59
-XGBoost,test,20.65,27.51,6.33
-SARIMAX,val,24.69,32.08,25.24
+XGBoost,val,12.06,18.4,6.6
+XGBoost,test,21.5,28.72,6.6
+SARIMAX,val,24.64,32.04,25.19
 SARIMAX,test,26.3,33.21,9.65

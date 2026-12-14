@@ -22,8 +22,8 @@ NEEDED = ["features.csv", "future_features.csv", "predictions.csv",
           "future_predictions.csv", "model_metrics.csv", "feature_importance.csv"]
 
 st.set_page_config(page_title="Serve Smart - mess demand dashboard", layout="wide")
-st.title("Serve Smart: meal demand and food waste")
-st.caption("CS351 project, campus mess. All data is simulated (see data/ASSUMPTIONS.md).")
+st.title("Serve Smart")
+st.caption("Meal demand and food waste prediction system for GIKI MESS.")
 
 missing = [f for f in NEEDED if not os.path.exists(os.path.join(DATA_DIR, f))]
 if missing or not os.path.exists(MODEL_PATH):
@@ -55,7 +55,7 @@ buffer_pct = st.sidebar.slider(
 buffer = buffer_pct / 100
 
 tab_week, tab_waste, tab_models, tab_whatif = st.tabs(
-    ["Next week", "Waste (test term)", "Model comparison", "What-if"])
+    ["Next week", "Waste", "Model comparison", "What-if"])
 
 with tab_week:
     st.subheader("Forecast and cooking plan for next week")
