@@ -13,7 +13,7 @@ import plotly.express as px
 import streamlit as st
 
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
-from waste import buffer_sweep, by_slot, compare, plan_from_forecast  # noqa: E402
+from waste import buffer_sweep, by_slot, compare, naive_forecast, plan_from_forecast  # noqa: E402
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, "data", "processed")
@@ -96,11 +96,26 @@ with tab_waste:
     c5.plotly_chart(px.line(sweep, x="buffer_%", y="waste_kg", markers=True))
     c6.plotly_chart(px.line(sweep, x="buffer_%", y="shortage_rate_%", markers=True))
 
+    st.write("Staff vs. AI plan vs. Naive baseline")
+    naive_df = test_df.copy()
+    naive_df["predicted_demand"] = naive_forecast(naive_df)
+    naive_summary, _ = compare(naive_df, buffer=buffer)
+    comp_df = pd.DataFrame({
+        "Plan": ["Staff practice", f"AI +{buffer_pct}%", f"Naive +{buffer_pct}%"],
+        "Waste (kg)": [staff["waste_kg"], ours["waste_kg"], naive_summary.iloc[1]["waste_kg"]],
+        "Shortage (%)": [staff["shortage_rate_%"], ours["shortage_rate_%"], naive_summary.iloc[1]["shortage_rate_%"]],
+    })
+    c7, c8 = st.columns(2)
+    c7.plotly_chart(px.bar(comp_df, x="Plan", y="Waste (kg)", color="Plan", title="Food wasted (kg)"))
+    c8.plotly_chart(px.bar(comp_df, x="Plan", y="Shortage (%)", color="Plan", title="Students not served (%)"))
+
 with tab_models:
     st.subheader("Error of each model")
     split = st.radio("Split", ["test", "val"], horizontal=True)
     st.dataframe(metrics_df[metrics_df["Split"] == split].sort_values("RMSE"), hide_index=True)
     st.caption("The final model is picked on validation RMSE; test is only used for these numbers.")
+    st.plotly_chart(px.bar(metrics_df[metrics_df["Split"] == split].sort_values("MAE", ascending=True),
+                           x="MAE", y="Model", orientation="h", title=f"MAE comparison ({split})"))
 
     imp_from = feat_imp["model"].iloc[0] if "model" in feat_imp else "tree model"
     st.subheader(f"Top 15 features ({imp_from})")
